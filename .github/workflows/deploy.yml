@@ -1,0 +1,103 @@
+name: Deploy Next.js to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Не запускать два деплоя одновременно
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Куда публикуется сайт: репозиторий <user>.github.io — в корень,
+      # обычный репозиторий — в подпапку /<repo>/.
+      - name: Resolve basePath
+        id: base
+        run: |
+          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+            echo "path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      # GitHub Pages отдаёт только статику, поэтому сайт собирается
+      # в режиме статического экспорта: app/api на время сборки откладывается
+      # (см. scripts/build-pages.mjs), а заявки отправляет браузер посетителя.
+      - name: Build static site
+        run: npm run build:pages
+        env:
+          NEXT_BASE_PATH: ${{ steps.base.outputs.path }}
+          NEXT_PUBLIC_STATIC_EXPORT: "true"
+          # Значения — в Settings → Secrets and variables → Actions:
+          # TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+      # GitHub Pages не отдаёт папки, начинающиеся с "_" (например /_next).
+      # Пустой файл .nojekyll отключает обработку Jekyll.
+      - name: Disable Jekyll
+        run: touch ./out/.nojekyll
+
+      # Посетитель, открывший https://user.github.io/<repo>/, должен попасть на сайт:
+      # сайт собран в подпапке, поэтому кладём в корень маленькую переадресацию.
+      - name: Redirect root to basePath
+        if: steps.base.outputs.path != ''
+        run: |
+          cat > ./out/index.html <<EOF
+          <!doctype html>
+          <html lang="ru">
+            <head>
+              <meta charset="utf-8">
+              <meta http-equiv="refresh" content="0; url=./${{ github.event.repository.name }}/">
+              <link rel="canonical" href="./${{ github.event.repository.name }}/">
+              <title>Dental Studio</title>
+            </head>
+            <body>
+              <p><a href="./${{ github.event.repository.name }}/">Перейти на сайт</a></p>
+            </body>
+          </html>
+          EOF
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

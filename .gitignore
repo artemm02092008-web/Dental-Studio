@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env*.local
+*.log
+
+# Временные файлы сборки и редакторов
+.api-stash
+tsconfig.tsbuildinfo
+npm-proxy.js
+.DS_Store

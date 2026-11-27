@@ -1,0 +1,423 @@
+{
+    "categories":  [
+                       {
+                           "id":  "consultation",
+                           "attributes":  {
+                                              "title":  "Консультации",
+                                              "slug":  "konsultacii",
+                                              "description":  "Осмотр, диагностика и план лечения — до оплаты самого лечения.",
+                                              "image":  "https://medaboutme.ru/upload/medialibrary/1ce/shutterstock_587430077.jpg",
+                                              "items":  [
+                                                            {
+                                                                "id":  1,
+                                                                "attributes":  {
+                                                                                   "title":  "Консультация терапевта",
+                                                                                   "note":  null,
+                                                                                   "price":  1800,
+                                                                                   "unit":  "за приём"
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  2,
+                                                                "attributes":  {
+                                                                                   "title":  "Консультация с анализом КТ",
+                                                                                   "note":  "3D-снимок и разбор в программе",
+                                                                                   "price":  3000,
+                                                                                   "unit":  "за приём"
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  3,
+                                                                "attributes":  {
+                                                                                   "title":  "Индивидуальный набор пациента",
+                                                                                   "note":  "Маска, бахилы, салфетки",
+                                                                                   "price":  200,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  4,
+                                                                "attributes":  {
+                                                                                   "title":  "Справка о санации",
+                                                                                   "note":  "Осмотр + справка",
+                                                                                   "price":  600,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  5,
+                                                                "attributes":  {
+                                                                                   "title":  "Контрольный осмотр после вмешательства",
+                                                                                   "note":  null,
+                                                                                   "price":  0,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  6,
+                                                                "attributes":  {
+                                                                                   "title":  "Анестезия 330/70",
+                                                                                   "note":  "Проводниковая",
+                                                                                   "price":  500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  7,
+                                                                "attributes":  {
+                                                                                   "title":  "Внутрикостная анестезия",
+                                                                                   "note":  null,
+                                                                                   "price":  1600,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "therapy",
+                           "attributes":  {
+                                              "title":  "Терапия",
+                                              "slug":  "terapiya",
+                                              "description":  "Лечение кариеса: анестезия, изоляция коффердамом, обработка кариозной полости, лечебная подкладка, реставрация фотополимером, полировка. Работаем под увеличением.",
+                                              "image":  "https://avatars.mds.yandex.net/i?id=986977f42a23e1e04a511bca2b40d48d_l-7756253-images-thumbs\u0026n=13",
+                                              "items":  [
+                                                            {
+                                                                "id":  8,
+                                                                "attributes":  {
+                                                                                   "title":  "Поверхностный кариес",
+                                                                                   "note":  "Вид эмали",
+                                                                                   "price":  7000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  9,
+                                                                "attributes":  {
+                                                                                   "title":  "Поверхностный кариес",
+                                                                                   "note":  "Фотокомпозитный материал",
+                                                                                   "price":  10000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  10,
+                                                                "attributes":  {
+                                                                                   "title":  "Средний кариес",
+                                                                                   "note":  "1 контактная поверхность",
+                                                                                   "price":  12000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  11,
+                                                                "attributes":  {
+                                                                                   "title":  "Средний кариес",
+                                                                                   "note":  "2 контактные поверхности",
+                                                                                   "price":  14000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  12,
+                                                                "attributes":  {
+                                                                                   "title":  "Глубокий кариес",
+                                                                                   "note":  "2–3 контактные поверхности",
+                                                                                   "price":  15000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  13,
+                                                                "attributes":  {
+                                                                                   "title":  "ICON",
+                                                                                   "note":  "Лечение кариеса без препарирования (без бормашины)",
+                                                                                   "price":  5000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  14,
+                                                                "attributes":  {
+                                                                                   "title":  "Реставрация передних зубов",
+                                                                                   "note":  "за 1 ед.",
+                                                                                   "price":  15500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  15,
+                                                                "attributes":  {
+                                                                                   "title":  "Сложная реставрация",
+                                                                                   "note":  "Восстановление зуба",
+                                                                                   "price":  21000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  16,
+                                                                "attributes":  {
+                                                                                   "title":  "Скайс",
+                                                                                   "note":  null,
+                                                                                   "price":  1500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "endodontics",
+                           "attributes":  {
+                                              "title":  "Эндодонтия",
+                                              "slug":  "endodontiya",
+                                              "description":  "Лечение пульпита и периодонтита: анестезия, удаление нерва, обработка полости, изоляция коффердамом, обтурация каналов. Ревизия под микроскопом, временная пломбировка кальцием. Число визитов зависит от анатомии каналов — от 1 до 3.",
+                                              "image":  "https://avatars.mds.yandex.net/i?id=abfb298c28f951466f2cd7adc68165a4_l-5220706-images-thumbs\u0026n=13",
+                                              "items":  [
+                                                            {
+                                                                "id":  17,
+                                                                "attributes":  {
+                                                                                   "title":  "Оказание помощи при острой боли",
+                                                                                   "note":  "Анестезия, обработка полости, девитализация, временная пломба",
+                                                                                   "price":  5500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  18,
+                                                                "attributes":  {
+                                                                                   "title":  "Ревизия зуба перед эндодонтическим лечением",
+                                                                                   "note":  null,
+                                                                                   "price":  4600,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  19,
+                                                                "attributes":  {
+                                                                                   "title":  "Лечение каналов",
+                                                                                   "note":  "1 канал",
+                                                                                   "price":  9800,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  20,
+                                                                "attributes":  {
+                                                                                   "title":  "Лечение каналов под микроскопом",
+                                                                                   "note":  "1 канал",
+                                                                                   "price":  14500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "surgery",
+                           "attributes":  {
+                                              "title":  "Хирургия",
+                                              "slug":  "hirurgiya",
+                                              "description":  "Удаление и имплантация с 3D-планированием. Хирургический шаблон снимает риск ошибки по глубине и углу установки.",
+                                              "image":  "https://i0.wp.com/hilldavisdental.com/wp-content/uploads/2023/11/iStock-1414968587.jpg?w=2160\u0026quality=85\u0026ssl=1",
+                                              "items":  [
+                                                            {
+                                                                "id":  21,
+                                                                "attributes":  {
+                                                                                   "title":  "Удаление зуба",
+                                                                                   "note":  "простое",
+                                                                                   "price":  3900,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  22,
+                                                                "attributes":  {
+                                                                                   "title":  "Удаление зуба",
+                                                                                   "note":  "сложное, с разъединением корней",
+                                                                                   "price":  7500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  23,
+                                                                "attributes":  {
+                                                                                   "title":  "Атипичное удаление зуба мудрости",
+                                                                                   "note":  null,
+                                                                                   "price":  12000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  24,
+                                                                "attributes":  {
+                                                                                   "title":  "Имплантация Straumann",
+                                                                                   "note":  "Имплант + операция",
+                                                                                   "price":  39000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  25,
+                                                                "attributes":  {
+                                                                                   "title":  "Имплантация Nobel",
+                                                                                   "note":  "Имплант + операция",
+                                                                                   "price":  45000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  26,
+                                                                "attributes":  {
+                                                                                   "title":  "Костная пластика",
+                                                                                   "note":  "за объём",
+                                                                                   "price":  28000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "prosthetics",
+                           "attributes":  {
+                                              "title":  "Протезирование",
+                                              "slug":  "protezirovanie",
+                                              "description":  "Коронки и виниры из диоксида циркония. Цифровой слепок сканером — без ложки и силикона.",
+                                              "image":  "https://www.trbzdrav.ru/bitrix/templates/general/images-2021/dental-prosthetics.jpg",
+                                              "items":  [
+                                                            {
+                                                                "id":  27,
+                                                                "attributes":  {
+                                                                                   "title":  "Коронка из диоксида циркония",
+                                                                                   "note":  "Цифровой слепок",
+                                                                                   "price":  32000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  28,
+                                                                "attributes":  {
+                                                                                   "title":  "Винир керамический",
+                                                                                   "note":  "Эстетическая реставрация",
+                                                                                   "price":  36000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  29,
+                                                                "attributes":  {
+                                                                                   "title":  "Керамическая вкладка",
+                                                                                   "note":  "Inlay / Onlay",
+                                                                                   "price":  24000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  30,
+                                                                "attributes":  {
+                                                                                   "title":  "Съёмный протез",
+                                                                                   "note":  "за челюсть",
+                                                                                   "price":  48000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "orthodontics",
+                           "attributes":  {
+                                              "title":  "Ортодонтия",
+                                              "slug":  "ortodontiya",
+                                              "description":  "Брекеты и элайнеры для взрослых и подростков. План лечения и 3D-модель результата — до установки.",
+                                              "image":  "https://media.istockphoto.com/id/1293534212/ru/фото/ортодонт-размещения-резинки-на-женский-пациент-скобки.jpg?s=612x612\u0026w=0\u0026k=20\u0026c=GaL8dd3-7Kk6kHp-L5qUQRU4tizWCsEWptfS88iHnRs=",
+                                              "items":  [
+                                                            {
+                                                                "id":  31,
+                                                                "attributes":  {
+                                                                                   "title":  "Металлические брекеты",
+                                                                                   "note":  "полный курс",
+                                                                                   "price":  145000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  32,
+                                                                "attributes":  {
+                                                                                   "title":  "Керамические брекеты",
+                                                                                   "note":  "полный курс",
+                                                                                   "price":  180000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  33,
+                                                                "attributes":  {
+                                                                                   "title":  "Элайнеры",
+                                                                                   "note":  "полный курс",
+                                                                                   "price":  210000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  34,
+                                                                "attributes":  {
+                                                                                   "title":  "Снятие брекет-системы",
+                                                                                   "note":  "обе челюсти",
+                                                                                   "price":  9000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       },
+                       {
+                           "id":  "hygiene",
+                           "attributes":  {
+                                              "title":  "Гигиена и профилактика",
+                                              "slug":  "gigiena",
+                                              "description":  "Ультразвуковая чистка, Air Flow, полировка и фторирование. Убираем налёт, который не снять щёткой.",
+                                              "image":  "https://avatars.mds.yandex.net/i?id=75c4ec04ecbc7d847aab2b197abfa48a_l-17655802-images-thumbs\u0026n=13",
+                                              "items":  [
+                                                            {
+                                                                "id":  35,
+                                                                "attributes":  {
+                                                                                   "title":  "Комплексная гигиена",
+                                                                                   "note":  "УЗ + Air Flow + полировка",
+                                                                                   "price":  6500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  36,
+                                                                "attributes":  {
+                                                                                   "title":  "Отбеливание Philips Zoom",
+                                                                                   "note":  "обе челюсти",
+                                                                                   "price":  22000,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  37,
+                                                                "attributes":  {
+                                                                                   "title":  "Фторирование",
+                                                                                   "note":  "покрытие эмали",
+                                                                                   "price":  1200,
+                                                                                   "unit":  null
+                                                                               }
+                                                            },
+                                                            {
+                                                                "id":  38,
+                                                                "attributes":  {
+                                                                                   "title":  "Детская консультация",
+                                                                                   "note":  "Первый визит — знакомство",
+                                                                                   "price":  2500,
+                                                                                   "unit":  null
+                                                                               }
+                                                            }
+                                                        ]
+                                          }
+                       }
+                   ]
+}

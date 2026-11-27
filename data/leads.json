@@ -1,0 +1,62 @@
+[
+  {
+    "id": "1795803582489-l913i2",
+    "createdAt": "2026-11-27T18:19:42.489Z",
+    "name": "Артём",
+    "phone": "+7 (999) 123-45-67",
+    "service": "Имплантация",
+    "comment": "Нужна консультация",
+    "source": "contacts-page",
+    "consent": true
+  },
+  {
+    "id": "1795803619248-967ggu",
+    "createdAt": "2026-11-27T18:20:19.248Z",
+    "name": "Мария",
+    "phone": "8 999 777-66-55",
+    "service": "",
+    "comment": "Хочу чистку зубов на выходных",
+    "source": "contacts-page",
+    "consent": true
+  },
+  {
+    "id": "1795804309406-txvbqm",
+    "createdAt": "2026-11-27T18:31:49.406Z",
+    "name": "Мария",
+    "phone": "8 999 777-66-55",
+    "service": "",
+    "comment": "Хочу чистку зубов на выходных",
+    "source": "contacts-page",
+    "consent": true
+  },
+  {
+    "id": "1795804405788-2io29f",
+    "createdAt": "2026-11-27T18:33:25.788Z",
+    "name": "Игорь",
+    "phone": "+7 (912) 555-44-33",
+    "service": "Гигиена и профилактика",
+    "comment": "Профгигиена, есть чувствительность",
+    "source": "contacts-page",
+    "consent": true
+  },
+  {
+    "id": "1795804782080-ocr9lx",
+    "createdAt": "2026-11-27T18:39:42.080Z",
+    "name": "Глинский Артем Дмитриевич",
+    "phone": "+79270548045",
+    "service": "Лечение кариеса",
+    "comment": "цмсмук",
+    "source": "contacts-page",
+    "consent": true
+  },
+  {
+    "id": "1795804811396-tt2oru",
+    "createdAt": "2026-11-27T18:40:11.396Z",
+    "name": "Глинский Артем Дмитриевич",
+    "phone": "+79270548045",
+    "service": "Лечение кариеса",
+    "comment": "ЫВМЦЫВМцкЫВАМ",
+    "source": "contacts-page",
+    "consent": true
+  }
+]
