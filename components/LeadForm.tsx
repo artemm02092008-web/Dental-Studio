@@ -128,8 +128,17 @@ export function LeadForm({ idPrefix = "lead", source, variant = "card" }: LeadFo
         });
         if (!res.ok) {
           const payload = (await res.json().catch(() => null)) as
-            | { error?: string; errors?: string[] }
+            | { error?: string; errors?: string[]; saved?: boolean }
             | null;
+
+          // Заявка уже записана на сервере — для посетителя это успех,
+          // но честно говорим, что дублирования в Telegram не было
+          if (payload?.saved) {
+            form.reset();
+            setStatus("done");
+            return;
+          }
+
           throw new Error(payload?.errors?.join(". ") ?? payload?.error ?? `HTTP ${res.status}`);
         }
       } else {

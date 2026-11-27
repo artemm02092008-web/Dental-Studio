@@ -3,13 +3,13 @@
 //
 // Режим задаётся NEXT_PUBLIC_LEAD_ENDPOINT в .env.local:
 //   /api/leads — по умолчанию: проверяет поля и пишет в data/leads.json
-//   /api/lead  — старый режим: сразу отправляет заявку в Telegram
+//   /api/lead  — дополнительно ждёт отправку в Telegram и сообщает результат
 //
 //   POST — принять заявку, GET — список заявок (для админа/проверки, нужен password)
 //
 // Хранение: data/leads.json (дописывается, старые заявки не теряются).
-// Доставка в Telegram — необязательный «бонус»: если сервер может достучаться
-// до api.telegram.org, заявка дублируется в бота, но приём от этого не зависит.
+// Заявка сохраняется ВСЕГДА, даже если Telegram недоступен: доставка в бота —
+// необязательное дублирование и не должна приводить к потере данных.
 //
 // Рядом лежит route.server-route.ts — точная копия этого файла для статической
 // сборки (GitHub Pages). Правьте оба: `npm run sync:routes`.
@@ -112,26 +112,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, errors }, { status: 422 });
   }
 
-  // Форма может быть настроена на старый эндпоинт /api/lead (сразу в Telegram) —
-  // тогда ведём себя как он: без записи в файл, с честным 503 без токена.
+  // Форма может быть настроена на старый эндпоинт /api/lead (сразу в Telegram).
+  // В любом случае сначала сохраняем заявку: если Telegram недоступен,
+  // данные не должны пропасть.
   const viaTelegram = (process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "").startsWith("/api/lead");
-  if (viaTelegram) {
-    if (!telegramConfigured) {
-      return NextResponse.json(
-        { ok: false, error: "Сервер не настроен: нет TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID" },
-        { status: 503 },
-      );
-    }
-
-    const sent = await sendLeadToTelegram(parsed.lead);
-    if (!sent.ok) {
-      return NextResponse.json(
-        { ok: false, error: `Заявка не ушла в Telegram: ${sent.reason}` },
-        { status: 502 },
-      );
-    }
-    return NextResponse.json({ ok: true, delivered: "telegram" });
-  }
 
   const lead: Lead = {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -148,7 +132,35 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "Не удалось сохранить заявку" }, { status: 500 });
   }
 
-  // Не ждём Telegram: посетитель получил ответ сразу
+  if (viaTelegram) {
+    if (!telegramConfigured) {
+      return NextResponse.json(
+        {
+          ok: false,
+          saved: true,
+          error: "Заявка сохранена, но Telegram-бот не настроен (нет TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID).",
+        },
+        { status: 503 },
+      );
+    }
+
+    // Ждём отправку, чтобы честно сказать, дошла ли заявка
+    const sent = await sendLeadToTelegram(parsed.lead);
+    if (!sent.ok) {
+      return NextResponse.json(
+        {
+          ok: false,
+          saved: true,
+          error: `Заявка сохранена, но в Telegram не ушла: ${sent.reason}`,
+        },
+        { status: 502 },
+      );
+    }
+
+    return NextResponse.json({ ok: true, id: lead.id, total, delivered: "telegram" });
+  }
+
+  // Обычный режим: Telegram — необязательное дублирование, ответ не ждём
   void mirrorToTelegram(lead);
 
   return NextResponse.json({ ok: true, id: lead.id, total }, { status: 201 });
