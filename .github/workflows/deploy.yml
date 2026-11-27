@@ -27,12 +27,16 @@ jobs:
       # обычный репозиторий — в подпапку /<repo>/.
       - name: Resolve basePath
         id: base
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
         run: |
-          if [ "${{ github.event.repository.name }}" = "${{ github.repository_owner }}.github.io" ]; then
+          if [ "$REPO_NAME" = "$OWNER.github.io" ]; then
             echo "path=" >> "$GITHUB_OUTPUT"
           else
-            echo "path=/${{ github.event.repository.name }}" >> "$GITHUB_OUTPUT"
+            echo "path=/$REPO_NAME" >> "$GITHUB_OUTPUT"
           fi
+          echo "basePath: /$REPO_NAME"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -65,18 +69,20 @@ jobs:
       # сайт собран в подпапке, поэтому кладём в корень маленькую переадресацию.
       - name: Redirect root to basePath
         if: steps.base.outputs.path != ''
+        env:
+          REPO_NAME: ${{ github.event.repository.name }}
         run: |
           cat > ./out/index.html <<EOF
           <!doctype html>
           <html lang="ru">
             <head>
               <meta charset="utf-8">
-              <meta http-equiv="refresh" content="0; url=./${{ github.event.repository.name }}/">
-              <link rel="canonical" href="./${{ github.event.repository.name }}/">
+              <meta http-equiv="refresh" content="0; url=./$REPO_NAME/">
+              <link rel="canonical" href="./$REPO_NAME/">
               <title>Dental Studio</title>
             </head>
             <body>
-              <p><a href="./${{ github.event.repository.name }}/">Перейти на сайт</a></p>
+              <p><a href="./$REPO_NAME/">Перейти на сайт</a></p>
             </body>
           </html>
           EOF
