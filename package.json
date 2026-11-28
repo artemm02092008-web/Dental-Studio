@@ -10,7 +10,9 @@
     "telegram:setup": "node scripts/telegram-setup.mjs",
     "telegram:webhook:set": "node scripts/telegram-webhook-set.mjs",
     "telegram:webhook:info": "node scripts/telegram-webhook-info.mjs",
-    "build:pages": "node scripts/build-pages.mjs"
+    "build:pages": "node scripts/build-pages.mjs",
+  "prices:pull": "node scripts/pull-prices.mjs",
+  "prices:seed": "node scripts/seed-strapi.mjs"
   },
   "dependencies": {
     "next": "14.2.15",

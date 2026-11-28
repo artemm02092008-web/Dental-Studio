@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_price_item",
+  "info": {
+    "displayName": "Позиция прайса",
+    "description": "Услуга внутри раздела прайса: название, комментарий, цена, единица"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 160
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "price": {
+      "type": "biginteger",
+      "required": true,
+      "default": "0"
+    },
+    "unit": {
+      "type": "string",
+      "maxLength": 40
+    }
+  }
+}

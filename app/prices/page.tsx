@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Icon } from "@/components/Icon";
-import { PriceList } from "@/components/PriceList";
+import { PriceSections } from "@/components/PriceSections";
 import { priceCategories } from "@/data/prices";
 import { pageTitle } from "@/data/site";
 
@@ -38,36 +38,8 @@ export default function PricesPage() {
         </section>
 
         <div className="container price-sections">
-          {priceCategories.map(({ id, attributes: category }, i) => (
-            <section
-              key={id}
-              id={category.slug}
-              className={`price-section ${i % 2 === 1 ? "price-section--reverse" : ""}`}
-              data-reveal
-            >
-              <div className="price-section__media">
-                {category.image ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={category.image} alt={category.title} loading="lazy" width={700} height={800} />
-                ) : (
-                  <span className="price-section__media-fallback">
-                    <span className="price-section__media-letter">{category.title.charAt(0)}</span>
-                    <Icon name="tooth" size={40} />
-                  </span>
-                )}
-              </div>
-
-              <div className="price-section__body">
-                <h2 className="price-section__title">
-                  <span className="price-section__accent">{category.title.charAt(0)}</span>
-                  {category.title.slice(1)}
-                </h2>
-                <p className="muted price-section__lead">{category.description}</p>
-                <hr className="divider price-section__divider" />
-                <PriceList items={category.items} />
-              </div>
-            </section>
-          ))}
+          {/* Цены берутся из демо-CMS Strapi; при недоступной CMS — из data/prices.json */}
+          <PriceSections categories={priceCategories} />
         </div>
 
         <section className="section section--tight">

@@ -68,5 +68,15 @@
     "comment": "Заявка из браузера",
     "source": "contacts-page",
     "consent": true
+  },
+  {
+    "id": "1795858061256-bjlqcm",
+    "createdAt": "2026-11-28T09:27:41.256Z",
+    "name": "Глинский Артем Дмитриевич",
+    "phone": "+79270548045",
+    "service": "Брекеты и элайнеры",
+    "comment": "Хочу брекеты",
+    "source": "contacts-page",
+    "consent": true
   }
 ]

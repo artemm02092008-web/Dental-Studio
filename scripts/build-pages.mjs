@@ -4,6 +4,11 @@
 // (app/api/*). Next.js не умеет собирать их при `output: "export"`, поэтому
 // на время сборки папка app/api откладывается в сторону, а после — возвращается.
 // Заявки на Pages отправляет браузер посетителя прямо в Telegram (LeadForm).
+//
+// Цены на самой странице берутся из демо-CMS Strapi, если заданы
+// NEXT_PUBLIC_STRAPI_URL и NEXT_PUBLIC_STRAPI_TOKEN (переменные пробрасываются
+// в сборку Next.js из окружения). Если нет — страница показывает
+// закоммиченный data/prices.json.
 import { spawnSync } from "node:child_process";
 import { existsSync, rmSync, renameSync } from "node:fs";
 import { join } from "node:path";
@@ -12,6 +17,12 @@ const root = process.cwd();
 const apiDir = join(root, "app", "api");
 const apiStash = join(root, ".api-stash");
 const nextDir = join(root, ".next");
+
+if (process.env.NEXT_PUBLIC_STRAPI_URL) {
+  console.log(`Цены страницы /prices будут читаться из Strapi: ${process.env.NEXT_PUBLIC_STRAPI_URL}`);
+} else {
+  console.log("NEXT_PUBLIC_STRAPI_URL не задан — цены будут из data/prices.json");
+}
 
 /** Возвращает app/api на место, если сборка упала посередине */
 function restoreApi() {

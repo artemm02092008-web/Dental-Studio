@@ -43,7 +43,7 @@ npm run build    # обычная сборка (25 страниц + API-роут
 npm run build:pages   # статический экспорт для GitHub Pages (в ./out)
 npm start        # прод-сервер
 ```
-
+strapi логин artem2008glin@gmail.com пароль Admin123456
 ---
 
 ## Что реализовано
@@ -413,3 +413,74 @@ Telegram повторял бы отправку.
 (см. `/api/lead/status`).
 
 ---
+
+## Strapi: демо-CMS для правки цен
+
+Цены прайса меняются через админку Strapi — без правки кода. Strapi лежит в подпапке [`strapi/`](strapi/README.md): Strapi 5 + SQLite (файл `strapi/.tmp/data.db`). Сайт при этом остаётся статическим и без сервера.
+
+### Запуск
+
+```powershell
+cd strapi
+npm install       # один раз, ~6 минут
+npm run build     # один раз и после правки схемы коллекции
+npm run start     # → http://localhost:1337/admin
+```
+
+При первом запуске Strapi:
+
+- создаёт read-only API-токен и печатает его в консоль; копия — `strapi/.tmp/api-token.txt`;
+- наполняет коллекцию **Раздел прайса** из `data/prices.json`: 7 разделов, 38 позиций;
+- сравнивает прайс в Strapi с файлом и пишет в консоль расхождения (сами данные не меняет).
+
+### Правка цен
+
+1. Content Manager → **Раздел прайса** → нужный раздел (например, «Терапия»);
+2. меняете поле **price** — или название, комментарий, добавляете и удаляете позиции;
+3. **Save**.
+
+Ничего пересобирать не нужно: страница `/prices` берёт цены из Strapi.
+
+### Как сайт получает цены
+
+Страница `/prices` при открытии запрашивает Strapi прямо из браузера:
+
+- **CMS доступна** — показываются актуальные цены из Strapi (на странице пометка «Цены загружены из CMS»);
+- **CMS недоступна или не настроена** — показываются цены из `data/prices.json`, вшитые в сборку. Страница не ломается.
+
+Настройки (`.env.local`, а для деплоя — GitHub Actions → Variables):
+
+```
+NEXT_PUBLIC_STRAPI_URL=http://localhost:1337
+NEXT_PUBLIC_STRAPI_TOKEN=<read-only токен из strapi/.tmp/api-token.txt>
+```
+
+Важно:
+
+- `localhost` — это ваш компьютер. Чтобы цены из CMS видели посетители опубликованного сайта, Strapi должен быть доступен из интернета (сервер или туннель вроде `ngrok http 1337`), а его адрес нужно прописать в `.env.local`, в Variables репозитория и в `SITE_URL` (`strapi/.env`) — иначе браузер заблокирует запрос через CORS.
+- Read-only токен виден в браузере, но он даёт только чтение прайса: менять цены через него нельзя.
+- Токены с правом записи — только для `npm run prices:push`, в браузер их не кладите.
+
+### Синхронизация файла и CMS
+
+| Команда | Направление | Когда нужна |
+|---|---|---|
+| `npm run prices:pull` | Strapi → `data/prices.json` | зафиксировать цены из админки в файле (бэкап, статическая копия) |
+| `npm run prices:push` | `data/prices.json` → Strapi | вернуть цены из файла в CMS (нужен токен с правом записи) |
+
+### Полный сброс демо-стенда
+
+```powershell
+Get-CimInstance Win32_Process -Filter "Name='node.exe'" |
+  Where-Object { $_.CommandLine -like "*strapi*" } | Stop-Process -Force
+Remove-Item strapi\.tmp -Recurse -Force     # база + старый токен
+cd strapi; npm run start                    # заново наполнит прайс из data/prices.json
+```
+
+После сброса снова создайте администратора и обновите `NEXT_PUBLIC_STRAPI_TOKEN` в `.env.local`.
+
+### Docker
+
+Если поставите Docker Desktop, `strapi/docker-compose.yml` поднимает Strapi 5 на порту 1338. Прайс в контейнер переносится командой `npm run prices:seed` (через REST, нужен токен с правом записи).
+
+Подробности — в [`strapi/README.md`](strapi/README.md).

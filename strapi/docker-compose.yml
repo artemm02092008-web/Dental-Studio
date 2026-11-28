@@ -1,0 +1,42 @@
+# Демо Strapi в Docker (если установлен Docker Desktop)
+#
+# Один контейнер со Strapi 5 и SQLite. Админка — http://localhost:1338/admin
+# (порт 1338, чтобы не мешать локальному Strapi из папки strapi/).
+#
+# Первый запуск:
+#   docker compose -f strapi/docker-compose.yml up -d
+#   → откройте http://localhost:1338/admin, создайте администратора
+#   → наполните прайс из проекта:
+#       $env:STRAPI_URL="http://localhost:1338"; $env:STRAPI_TOKEN="<read-only токен>"
+#       node scripts/seed-strapi.mjs
+#
+# Данные SQLite лежат в именованном томе strapi-data и переживают перезапуск.
+services:
+  strapi:
+    image: strapi/strapi:5
+    container_name: dental-strapi-demo
+    restart: unless-stopped
+    ports:
+      - "1338:1337"
+    environment:
+      NODE_ENV: production
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: /opt/app/.tmp/data.db
+      HOST: 0.0.0.0
+      PORT: 1337
+      # Адрес, по которому открывается админка
+      PUBLIC_URL: http://localhost:1338
+      # Адрес опубликованного сайта — ему разрешён доступ к прайсу из браузера
+      SITE_URL: https://artemm02092008-web.github.io
+      # Секреты демо-стенда: замените, если стенд будет доступен из интернета
+      APP_KEYS: demoKeyA+demoKeyB+demoKeyC+demoKeyD
+      API_TOKEN_SALT: demoApiTokenSalt
+      ADMIN_JWT_SECRET: demoAdminJwtSecret
+      TRANSFER_TOKEN_SALT: demoTransferTokenSalt
+      JWT_SECRET: demoJwtSecret
+      ENCRYPTION_KEY: demoEncryptionKey
+    volumes:
+      - strapi-data:/opt/app/.tmp
+
+volumes:
+  strapi-data:

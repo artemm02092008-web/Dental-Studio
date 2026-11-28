@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "price_categories",
+  "info": {
+    "singularName": "price-category",
+    "pluralName": "price-categories",
+    "displayName": "Раздел прайса",
+    "description": "Раздел страницы цен: консультации, терапия, хирургия…"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 1000
+    },
+    "image": {
+      "type": "string"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "price.item"
+    }
+  }
+}

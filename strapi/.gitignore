@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.tmp/
+.strapi/
+build/
+.cache/
+.env
+*.log
+
+# Данные демо-стенда (SQLite) не коммитим — при первом запуске прайс наполнится из data/prices.json

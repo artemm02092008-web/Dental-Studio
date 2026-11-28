@@ -28,6 +28,7 @@ jobs:
       - name: Resolve basePath
         id: base
         env:
+          # Выражения GitHub нельзя использовать прямо в run: подставляем через env
           REPO_NAME: ${{ github.event.repository.name }}
           OWNER: ${{ github.repository_owner }}
         run: |
@@ -36,7 +37,6 @@ jobs:
           else
             echo "path=/$REPO_NAME" >> "$GITHUB_OUTPUT"
           fi
-          echo "basePath: /$REPO_NAME"
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -55,6 +55,13 @@ jobs:
         env:
           NEXT_BASE_PATH: ${{ steps.base.outputs.path }}
           NEXT_PUBLIC_STATIC_EXPORT: "true"
+          # Цены из демо-CMS Strapi (если стенд доступен из интернета):
+          # Settings → Secrets and variables → Actions → Variables
+          #   NEXT_PUBLIC_STRAPI_URL   — адрес Strapi, например https://xxxx.ngrok-free.app
+          #   NEXT_PUBLIC_STRAPI_TOKEN — read-only токен (strapi/.tmp/api-token.txt)
+          # Не заданы — страница цен покажет цены из data/prices.json.
+          NEXT_PUBLIC_STRAPI_URL: ${{ vars.NEXT_PUBLIC_STRAPI_URL }}
+          NEXT_PUBLIC_STRAPI_TOKEN: ${{ vars.NEXT_PUBLIC_STRAPI_TOKEN }}
           # Значения — в Settings → Secrets and variables → Actions:
           # TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -65,27 +72,10 @@ jobs:
       - name: Disable Jekyll
         run: touch ./out/.nojekyll
 
-      # Посетитель, открывший https://user.github.io/<repo>/, должен попасть на сайт:
-      # сайт собран в подпапке, поэтому кладём в корень маленькую переадресацию.
-      - name: Redirect root to basePath
-        if: steps.base.outputs.path != ''
-        env:
-          REPO_NAME: ${{ github.event.repository.name }}
-        run: |
-          cat > ./out/index.html <<EOF
-          <!doctype html>
-          <html lang="ru">
-            <head>
-              <meta charset="utf-8">
-              <meta http-equiv="refresh" content="0; url=./$REPO_NAME/">
-              <link rel="canonical" href="./$REPO_NAME/">
-              <title>Dental Studio</title>
-            </head>
-            <body>
-              <p><a href="./$REPO_NAME/">Перейти на сайт</a></p>
-            </body>
-          </html>
-          EOF
+      # Переадресацию из корня делать НЕ нужно: GitHub Pages сам отдаёт
+      # https://user.github.io/<repo>/ из корня артефакта, а next export уже
+      # кладёт туда index.html сайта. Дополнительный redirect приводил бы
+      # к /<repo>/<repo>/ и 404.
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
