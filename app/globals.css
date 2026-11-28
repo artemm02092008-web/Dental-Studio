@@ -2023,7 +2023,6 @@ html.js [data-reveal="fade"].is-revealed {
 
 /* На экранах шириной 768px и меньше (телефоны и планшеты) */
 @media (max-width: 768px) {
-  
   /* Показываем бургер */
   .burger-container {
     display: block;
@@ -2046,14 +2045,14 @@ html.js [data-reveal="fade"].is-revealed {
   background: transparent;
   border: none;
   cursor: pointer;
-  z-index: 100;
+  z-index: 10000; /* Кнопка всегда поверх открытого меню */
   position: relative;
 }
 
 .burger-btn .line {
   width: 100%;
   height: 2px;
-  background-color: #333; /* Цвет полосок */
+  background-color: #333;
   transition: all 0.3s linear;
   transform-origin: center;
 }
@@ -2070,7 +2069,7 @@ html.js [data-reveal="fade"].is-revealed {
 }
 
 /* =========================================
-   ВЫПАДАЮЩЕЕ МЕНЮ (ЛОГИКА display: none)
+   ВЫПАДАЮЩЕЕ МЕНЮ (НА ВЕСЬ ЭКРАН)
    ========================================= */
 
 /* Когда меню ЗАКРЫТО — его вообще нет на экране */
@@ -2079,18 +2078,20 @@ html.js [data-reveal="fade"].is-revealed {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100vh;
+  width: 100vw; /* Занимает всю ширину экрана */
+  height: 100vh; /* Занимает всю высоту */
   background-color: #fff;
-  z-index: 90;
+  z-index: 9999; /* Перекрывает шапку, контент и футер */
   
-  /* Эти свойства применятся, когда мы включим display: flex */
+  /* Центрируем контент */
   flex-direction: column; 
   align-items: center;
   justify-content: center;
+  margin: 0;
+  padding: 0;
 }
 
-/* Когда меню ОТКРЫТО (класс .open) — оно появляется */
+/* Когда меню ОТКРЫТО — оно появляется */
 .burger-menu.open {
   display: flex; 
 }
