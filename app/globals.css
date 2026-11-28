@@ -2039,33 +2039,36 @@ html.js [data-reveal="fade"].is-revealed {
 .burger-btn {
   display: flex;
   flex-direction: column;
-  justify-content: space-around;
-  width: 30px;
-  height: 24px;
+  justify-content: space-between; /* Равномерно распределяем полоски */
+  align-items: center; /* Центрируем по горизонтали */
+  width: 24px; /* Чуть уменьшили ширину для аккуратности */
+  height: 18px; /* Высота под 3 полоски */
   background: transparent;
   border: none;
   cursor: pointer;
   z-index: 10000; /* Кнопка всегда поверх открытого меню */
   position: relative;
+  padding: 0;
 }
 
 .burger-btn .line {
   width: 100%;
   height: 2px;
   background-color: #333;
-  transition: all 0.3s linear;
+  transition: transform 0.3s ease, opacity 0.3s ease;
   transform-origin: center;
+  border-radius: 2px; /* Скругляем кончики полосок */
 }
 
-/* Анимация превращения в крестик */
+/* Анимация превращения в ровный крестик */
 .burger-btn .line--1.active {
-  transform: rotate(45deg) translate(5px, 5px);
+  transform: translateY(8px) rotate(45deg);
 }
 .burger-btn .line--2.active {
   opacity: 0;
 }
 .burger-btn .line--3.active {
-  transform: rotate(-45deg) translate(5px, -5px);
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /* =========================================
