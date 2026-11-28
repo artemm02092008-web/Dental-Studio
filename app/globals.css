@@ -2069,23 +2069,30 @@ html.js [data-reveal="fade"].is-revealed {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* Выпадающее меню на весь экран */
+/* =========================================
+   ВЫПАДАЮЩЕЕ МЕНЮ (ЛОГИКА display: none)
+   ========================================= */
+
+/* Когда меню ЗАКРЫТО — его вообще нет на экране */
 .burger-menu {
+  display: none; 
   position: fixed;
   top: 0;
-  right: -100%;
+  left: 0;
   width: 100%;
   height: 100vh;
   background-color: #fff;
-  transition: right 0.3s ease-in-out;
   z-index: 90;
-  display: flex;
+  
+  /* Эти свойства применятся, когда мы включим display: flex */
+  flex-direction: column; 
   align-items: center;
   justify-content: center;
 }
 
+/* Когда меню ОТКРЫТО (класс .open) — оно появляется */
 .burger-menu.open {
-  right: 0;
+  display: flex; 
 }
 
 .burger-menu__nav {
